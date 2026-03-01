@@ -1,0 +1,78 @@
+<svg width="1200" height="780" viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Webhook to AI Agent architecture diagram">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#264653" />
+    </marker>
+    <style>
+      .title { font: 700 28px sans-serif; fill: #1d3557; }
+      .label { font: 600 16px sans-serif; fill: #1d3557; }
+      .small { font: 500 13px sans-serif; fill: #264653; }
+      .box { fill: #f1faee; stroke: #1d3557; stroke-width: 2; rx: 10; }
+      .db { fill: #fff3cd; stroke: #6c584c; stroke-width: 2; rx: 10; }
+      .queue { fill: #fde2e4; stroke: #9d0208; stroke-width: 2; rx: 10; }
+      .line { stroke: #264653; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+
+  <text x="360" y="50" class="title">Webhook Ingestion and AI Agent Flow</text>
+
+  <rect x="40" y="120" width="210" height="90" class="box" />
+  <text x="85" y="160" class="label">Telegram</text>
+  <text x="65" y="185" class="small">POST webhook updates</text>
+
+  <rect x="320" y="110" width="260" height="110" class="box" />
+  <text x="350" y="150" class="label">FastAPI Webhook API</text>
+  <text x="350" y="175" class="small">Auth, validation, normalization</text>
+  <text x="350" y="197" class="small">Returns 202 Accepted</text>
+
+  <rect x="670" y="110" width="250" height="110" class="db" />
+  <text x="705" y="150" class="label">PostgreSQL (prod)</text>
+  <text x="705" y="175" class="small">Audit trail, status, metadata</text>
+
+  <rect x="320" y="290" width="260" height="90" class="queue" />
+  <text x="350" y="330" class="label">Queue (RabbitMQ)</text>
+  <text x="350" y="355" class="small">Retry, buffering, DLQ</text>
+
+  <rect x="670" y="280" width="250" height="110" class="box" />
+  <text x="705" y="320" class="label">Worker / Dispatcher</text>
+  <text x="705" y="345" class="small">Consume event and call agent</text>
+
+  <rect x="980" y="280" width="180" height="110" class="box" />
+  <text x="1025" y="320" class="label">AI Agent</text>
+  <text x="1005" y="345" class="small">Inference + tools</text>
+
+  <rect x="670" y="470" width="250" height="110" class="db" />
+  <text x="705" y="510" class="label">Redis (optional)</text>
+  <text x="705" y="535" class="small">Dedup, rate limit, cache</text>
+
+  <rect x="980" y="470" width="180" height="110" class="db" />
+  <text x="1000" y="510" class="label">Object Storage</text>
+  <text x="1015" y="535" class="small">Raw payload archive</text>
+
+  <line x1="250" y1="165" x2="320" y2="165" class="line" />
+  <text x="265" y="150" class="small">HTTPS/JSON</text>
+
+  <line x1="580" y1="150" x2="670" y2="150" class="line" />
+  <text x="600" y="135" class="small">write status</text>
+
+  <line x1="450" y1="220" x2="450" y2="290" class="line" />
+  <text x="470" y="260" class="small">publish</text>
+
+  <line x1="580" y1="335" x2="670" y2="335" class="line" />
+  <text x="605" y="320" class="small">consume</text>
+
+  <line x1="920" y1="335" x2="980" y2="335" class="line" />
+  <text x="925" y="320" class="small">HTTP/gRPC</text>
+
+  <line x1="795" y1="390" x2="795" y2="470" class="line" />
+  <text x="815" y="430" class="small">dedup key</text>
+
+  <line x1="920" y1="540" x2="980" y2="540" class="line dashed" />
+  <text x="925" y="525" class="small">archive</text>
+
+  <line x1="1070" y1="390" x2="1070" y2="470" class="line dashed" />
+  <text x="1085" y="430" class="small">raw payload</text>
+
+  <text x="40" y="710" class="small">PoC in this repository: FastAPI API + service layer + in-memory repository + optional agent forwarding.</text>
+</svg>
